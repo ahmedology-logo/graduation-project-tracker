@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.pyc
+*.py[cod]
+
+# Testing and linting cache
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Ignore uploaded files
+instance/uploads/*
+!instance/uploads/.gitkeep
+
+# Ignore contact messages
+instance/contact_messages.txt

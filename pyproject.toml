@@ -1,0 +1,21 @@
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = ["static", "instance"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "static/*", "instance/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+exclude_lines = ["pragma: no cover", "if __name__ == .__main__.:"]
