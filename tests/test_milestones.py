@@ -34,7 +34,7 @@ def test_submit_notifies_supervisor_and_blocks_resubmission_while_pending(approv
     mid = _first_ms(sql, approved_project)
     s = login("S1001")
     _submit(s, mid)
-    assert any("تسليم جديد" in n["text"] for n in sql("SELECT text FROM notifications WHERE user_id='D01'"))
+    assert any("New submission" in n["text"] for n in sql("SELECT text FROM notifications WHERE user_id='D01'"))
     _submit(s, mid)
     assert sql("SELECT round FROM milestones WHERE id=?", mid)[0]["round"] == 1
 
@@ -51,11 +51,11 @@ def test_unknown_milestone_is_404(login):
 def test_approve_updates_status_progress_and_notifies_team(approved_project, login, sql):
     mid = _first_ms(sql, approved_project)
     _submit(login("S1001"), mid)
-    login("D01").post(f"/doctor/milestone/{mid}/review", data={"decision": "approve", "feedback": "ممتاز"})
-    assert sql("SELECT status, feedback FROM milestones WHERE id=?", mid)[0] == {"status": "approved", "feedback": "ممتاز"}
+    login("D01").post(f"/doctor/milestone/{mid}/review", data={"decision": "approve", "feedback": "Excellent"})
+    assert sql("SELECT status, feedback FROM milestones WHERE id=?", mid)[0] == {"status": "approved", "feedback": "Excellent"}
     with appmod.app.app_context():
         assert appmod.progress_of(approved_project) == 20          # 1 من 5
-    assert any("اعتُمدت" in n["text"] for n in sql("SELECT text FROM notifications WHERE user_id='S1002'"))
+    assert any("approved" in n["text"] for n in sql("SELECT text FROM notifications WHERE user_id='S1002'"))
 
 
 def test_revise_requires_feedback_then_allows_resubmit(approved_project, login, sql):

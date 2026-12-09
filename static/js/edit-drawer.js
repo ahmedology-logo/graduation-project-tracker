@@ -187,9 +187,9 @@
             if (/\d/.test(v) && /[^A-Za-z0-9]/.test(v)) level++;
             if (v.length < 8) level = v.length ? 1 : 0;
             pw.strength.dataset.level = level;
-            pw.label.textContent = !v.length ? t('8 أحرف على الأقل')
-                : v.length < 8 ? t('قصيرة، 8 أحرف على الأقل')
-                : ['', t('ضعيفة'), t('مقبولة'), t('جيدة'), t('قوية')][level];
+            pw.label.textContent = !v.length ? t('At least 8 characters')
+                : v.length < 8 ? t('Too short, at least 8 characters')
+                : ['', t('Weak'), t('Fair'), t('Good'), t('Strong')][level];
             if (pw.confirm) pw.confirm.value = v;
         }
 
@@ -247,10 +247,10 @@
 
             if (!create) {
                 saveBtn.disabled = count === 0;
-                changesEl.textContent = count === 0 ? t('لا تغييرات')
-                    : count === 1 ? t('تغيير واحد')
-                    : count === 2 ? t('تغييران')
-                    : t(':n تغييرات', { n: count });
+                changesEl.textContent = count === 0 ? t('No changes')
+                    : count === 1 ? t('1 change')
+                    : count === 2 ? t('2 changes')
+                    : t(':n changes', { n: count });
                 changesEl.classList.toggle('is-dirty', count > 0);
             }
             liveHead();
@@ -325,10 +325,10 @@
             e.preventDefault();
             window.appConfirm({
                 tone: 'warning',
-                title: t('تغييرات غير محفوظة'),
-                text: t('لديك بيانات لم تُحفظ. إغلاق الدرج وتجاهلها؟'),
-                ok: t('تجاهل وإغلاق'),
-                cancel: t('متابعة التعديل'),
+                title: t('Unsaved changes'),
+                text: t('You have unsaved data. Close the panel and discard it?'),
+                ok: t('Discard and close'),
+                cancel: t('Keep editing'),
             }).then(function (yes) {
                 if (!yes) return;
                 discarding = true;

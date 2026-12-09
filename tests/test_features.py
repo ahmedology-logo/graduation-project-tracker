@@ -72,7 +72,7 @@ def _dash(ctx):
 
 @then("I see a login error")
 def _err(ctx):
-    assert "غير مسجّل".encode() in ctx["resp"].data
+    assert "not registered".encode() in ctx["resp"].data
 
 
 @then(parsers.parse('the project "{title}" is pending'))

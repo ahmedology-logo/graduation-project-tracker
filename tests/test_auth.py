@@ -17,7 +17,7 @@ def test_login_is_case_insensitive_and_trims_spaces(client):
 def test_login_with_unknown_id_shows_error_and_no_session(client):
     r = client.post("/login", data={"identify": "X999"})
     assert r.status_code == 200
-    assert "غير مسجّل".encode() in r.data
+    assert "not registered".encode() in r.data
     assert client.get("/student").status_code == 302  # لسه مش مسجّل
 
 

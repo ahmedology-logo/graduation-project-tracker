@@ -16,7 +16,7 @@ def test_accept_notifies_every_team_member(make_project, login, sql):
     pid = make_project(mates=["S1002", "S1003"])
     login("D01").post(f"/doctor/request/{pid}", data={"decision": "accept"})
     for sid in ("S1001", "S1002", "S1003"):
-        assert any("وافق" in n["text"] for n in sql("SELECT text FROM notifications WHERE user_id=?", sid))
+        assert any("will supervise" in n["text"] for n in sql("SELECT text FROM notifications WHERE user_id=?", sid))
 
 
 def test_reject_stores_reason_and_creates_no_milestones(make_project, login, sql):

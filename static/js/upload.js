@@ -22,8 +22,8 @@
     }
     function eta(sec) {
         if (!isFinite(sec) || sec <= 0) return '';
-        if (sec < 60) return tr('نحو :n ثانية', { n: Math.max(1, Math.round(sec)) });
-        return tr('نحو :n دقيقة', { n: Math.round(sec / 60) });
+        if (sec < 60) return tr('About :n seconds', { n: Math.max(1, Math.round(sec)) });
+        return tr('About :n minutes', { n: Math.round(sec / 60) });
     }
 
     function chosenFiles(form) {
@@ -49,7 +49,7 @@
             '<button type="button" class="up-cancel"></button></div>' +
             '<div class="up-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>' +
             '<p class="up-msg" hidden></p>';
-        el.querySelector('.up-cancel').textContent = tr('إلغاء');
+        el.querySelector('.up-cancel').textContent = tr('Cancel');
         host.appendChild(el);
         return el;
     }
@@ -89,7 +89,7 @@
             var max = parseFloat(files[i].input.getAttribute('data-max-mb') || '0');
             if (max && files[i].file.size > max * 1048576) {
                 e.preventDefault();
-                message(form, tr('الملف «:name» حجمه :size، الحدّ :max ميغابايت.', {
+                message(form, tr('The file “:name” is :size; the limit is :max MB.', {
                     name: files[i].file.name, size: humanSize(files[i].file.size), max: max,
                 }));
                 return;
@@ -123,7 +123,7 @@
             bar.firstChild.style.width = n + '%';
             bar.setAttribute('aria-valuenow', n);
             var speed = loaded / Math.max(0.25, (Date.now() - started) / 1000);
-            meta.textContent = tr(':done من :total', { done: humanSize(loaded), total: humanSize(size) })
+            meta.textContent = tr(':done of :total', { done: humanSize(loaded), total: humanSize(size) })
                 + (ratio < 1 ? ' · ' + eta((size - loaded) / speed) : '');
         };
         // وصل الملف كاملاً: الخادم يحفظه الآن
@@ -131,7 +131,7 @@
             p.classList.add('is-saving');
             pct.textContent = '100%';
             bar.firstChild.style.width = '100%';
-            meta.textContent = tr('جارٍ الحفظ…');
+            meta.textContent = tr('Saving…');
             cancel.hidden = true;
         };
 
@@ -146,12 +146,12 @@
                 return;
             }
             if (xhr.status === 419) { window.location.reload(); return; }
-            if (xhr.status === 413) { message(form, tr('الملف أكبر مما يقبله الخادم.')); return; }
+            if (xhr.status === 413) { message(form, tr('The file is larger than the server accepts.')); return; }
             // ردّ غير متوقّع (صفحة كاملة): نعرضه كما لو أُرسل النموذج عادياً
             if (xhr.status >= 200 && xhr.status < 300 && xhr.responseURL) { window.location.href = xhr.responseURL; return; }
-            message(form, tr('تعذّر الرفع، حاول مرة أخرى.'));
+            message(form, tr('Upload failed, please try again.'));
         };
-        xhr.onerror = function () { done(); message(form, tr('انقطع الاتصال أثناء الرفع، الملف ما زال مختاراً، أعد المحاولة.')); };
+        xhr.onerror = function () { done(); message(form, tr('Connection lost during upload. Your file is still selected; try again.')); };
         xhr.onabort = function () { done(); p.hidden = true; };
         cancel.onclick = function () { xhr.abort(); };
 

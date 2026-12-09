@@ -101,7 +101,7 @@
     // تنبيه منبثق بأسلوب تنبيهات اللوحة (dialog.js)
     function toast(item) {
         if (!window.appToast) return;
-        window.appToast({ type: 'notify', title: item.title || tr('إشعار جديد'), text: item.text || '', href: item.href || '#' });
+        window.appToast({ type: 'notify', title: item.title || tr('New notification'), text: item.text || '', href: item.href || '#' });
     }
 
     // العودة إلى التبويب أو استعادة الاتصال: سؤال فوري

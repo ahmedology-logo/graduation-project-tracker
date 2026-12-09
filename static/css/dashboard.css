@@ -10459,3 +10459,4 @@ form.is-uploading .file-drop, form.is-uploading input[type="file"] + label { poi
     .tour-spot, .tour-pop { transition: none; animation: none; }
     .tour-pop.is-in .tour-body, .tour-pop.is-in .tour-who, .tour.is-leaving { animation: none; }
 }
+.sidebar .navbar-nav .nav-link .badge { position: static !important; transform: none !important; margin-inline-start: auto; color: #fff; }

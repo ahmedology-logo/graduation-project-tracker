@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% block title %}النقاش{% endblock %}
+{% extends 'base.html' %}{% block title %}Discussion{% endblock %}
 {% block head %}<style>
 .chat-layout{display:grid;grid-template-columns:280px 1fr;gap:1rem;height:calc(100vh - 190px);min-height:420px}
 .chat-list{overflow:auto}.chat-pane{display:flex;flex-direction:column;overflow:hidden}
@@ -14,15 +14,15 @@
   {% for c in chans %}<a class="chat-item {{ 'active' if c.key == active }}" href="{{ url_for('discussion', c=c.key) }}">
    <span class="avatar avatar-sm"><i class="ti {{ c.icon }}"></i></span><span class="flex-fill"><b>{{ c.title }}</b><small>{{ c.sub }}</small></span>
    {% if c.unread %}<span class="badge bg-red">{{ c.unread }}</span>{% endif %}</a>
-  {% else %}<div class="p-3 text-secondary">لا توجد محادثات.</div>{% endfor %}
+  {% else %}<div class="p-3 text-secondary">No conversations.</div>{% endfor %}
  </div>
  <div class="card chat-pane">
   {% if active %}
   <div class="card-header"><h4 class="card-title">{{ title }}</h4></div>
-  <div class="chat-stream" id="stream"><div class="text-center text-secondary" id="empty">ابدأ المحادثة…</div></div>
-  <div class="chat-compose2"><input id="body" class="form-control" placeholder="اكتب رسالة…" autocomplete="off">
+  <div class="chat-stream" id="stream"><div class="text-center text-secondary" id="empty">Start the conversation…</div></div>
+  <div class="chat-compose2"><input id="body" class="form-control" placeholder="Write a message…" autocomplete="off">
    <button id="send" class="btn btn-primary"><i class="ti ti-send"></i></button></div>
-  {% else %}<div class="p-4 text-secondary">اختر محادثة.</div>{% endif %}
+  {% else %}<div class="p-4 text-secondary">Select a conversation.</div>{% endif %}
  </div>
 </div>
 {% endblock %}
@@ -33,9 +33,9 @@ function add(m){
   document.getElementById('empty')?.remove();
   const d = document.createElement('div');
   d.className = 'msg ' + (m.mine ? 'is-mine' : '') + (m.role === 'doctor' ? ' is-supervisor' : '');
-  const av = document.createElement('span'); av.className = 'ctx-avatar msg-avatar'; av.textContent = m.name.replace('د. ','')[0];
+  const av = document.createElement('span'); av.className = 'ctx-avatar msg-avatar'; av.textContent = m.name.replace('Dr. ','')[0];
   const b = document.createElement('div'); b.className = 'msg-body';
-  const a = document.createElement('div'); a.className = 'msg-author'; a.textContent = m.mine ? 'أنت' : m.name;
+  const a = document.createElement('div'); a.className = 'msg-author'; a.textContent = m.mine ? 'You' : m.name;
   const bub = document.createElement('div'); bub.className = 'msg-bubble';
   const p = document.createElement('p'); p.className = 'cmt-text'; p.textContent = m.body;
   const t = document.createElement('time'); t.className = 'msg-time'; t.textContent = m.created_at.slice(11,16);
