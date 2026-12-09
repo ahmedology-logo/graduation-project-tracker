@@ -40,4 +40,4 @@ jobs:
         run: |
           docker run -d --name th -p 8000:8000 takharruj:ci
           for i in $(seq 1 15); do curl -fs http://localhost:8000/login && exit 0; sleep 1; done
-          docker logs t; exit 1
+          docker logs th; exit 1
