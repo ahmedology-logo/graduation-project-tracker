@@ -1,4 +1,4 @@
-"""طالب 1 — الدخول والصلاحيات: login / logout / login_required / home_redirect."""
+"""  طالب 1 — الدخول والصلاحيات: login / logout / login_required / home_redirect."""
 import pytest
 
 
