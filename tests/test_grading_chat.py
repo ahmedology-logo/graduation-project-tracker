@@ -5,8 +5,8 @@ import app as appmod
 
 
 # ---------------------------------------------------------------- الدرجات
-@pytest.mark.parametrize("n,label", [(None, "-"), (95, "ممتاز"), (90, "ممتاز"), (89, "جيد جداً"), (80, "جيد جداً"),
-                                     (75, "جيد"), (60, "مقبول"), (59, "راسب"), (0, "راسب")])
+@pytest.mark.parametrize("n,label", [(None, "-"), (95, "Excellent"), (90, "Excellent"), (89, "Very good"), (80, "Very good"),
+                                     (75, "Good"), (60, "Pass"), (59, "Fail"), (0, "Fail")])
 def test_grade_label_boundaries(n, label):
     assert appmod.grade_label(n) == label
 
@@ -36,7 +36,7 @@ def test_locking_grade_notifies_team_and_prevents_changes(approved_project, logi
 
 def test_saving_grade_without_lock_does_not_notify(approved_project, login, sql):
     login("D01").post(f"/doctor/project/{approved_project}/grade", data={"grade": "70"})
-    assert not any("درجة" in n["text"] for n in sql("SELECT text FROM notifications WHERE user_id='S1001'"))
+    assert not any("grade" in n["text"] for n in sql("SELECT text FROM notifications WHERE user_id='S1001'"))
 
 
 def test_other_doctor_cannot_grade(approved_project, login):
@@ -67,7 +67,7 @@ def test_dm_send_receive_and_unread_notification(login, sql):
     s.post(f"/api/chat/{ch}", json={"body": "  السلام عليكم  "})
     msgs = d.get(f"/api/chat/{ch}").get_json()
     assert len(msgs) == 1 and msgs[0]["body"] == "السلام عليكم" and msgs[0]["mine"] is False
-    assert any("رسالة جديدة" in n["text"] for n in sql("SELECT text FROM notifications WHERE user_id='D01'"))
+    assert any("New message" in n["text"] for n in sql("SELECT text FROM notifications WHERE user_id='D01'"))
     assert d.get(f"/api/chat/{ch}?after={msgs[0]['id']}").get_json() == []
 
 

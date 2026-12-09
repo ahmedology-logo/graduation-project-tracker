@@ -18,20 +18,20 @@ app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
 
 # ------------------------------------------------------------------ الحسابات
 STUDENTS = [
-    ("S1001", "آية محمود", "aya@takharruj.local"),
-    ("S1002", "حسن علي", "hassan@takharruj.local"),
-    ("S1003", "سارة أحمد", "sara@takharruj.local"),
-    ("S1004", "يوسف خالد", "youssef@takharruj.local"),
-    ("S1005", "نور إبراهيم", "nour@takharruj.local"),
+    ("S1001", "philopateer Emad", "philo@ecu.edu.eg"),
+    ("S1002", "Ahmed saad", "saad@ecu.edu.eg"),
+    ("S1003", "Mohamed Osama", "osama@ecu.edu.eg"),
+    ("S1004", "Ali mohamed", "ali@ecu.edu.eg"),
+    ("S1005", "eyad ", "eyad@ecu.edu.eg"),
 ]
 DOCTORS = [
-    ("D01", "د. هبة الشوا", "heba@takharruj.local"),
-    ("D02", "د. كريم منصور", "karim@takharruj.local"),
-    ("D03", "د. منى السيد", "mona@takharruj.local"),
+    ("D01", "Dr. Heba El-Shawa", "heba@takharruj.local"),
+    ("D02", "Dr. Karim Mansour", "karim@takharruj.local"),
+    ("D03", "Dr. Mona El-Sayed", "mona@takharruj.local"),
 ]
 PLAN = [  # مراحل افتراضية تُنشأ عند قبول المشروع
-    ("تحليل المتطلبات", 14), ("تصميم قاعدة البيانات", 28), ("الواجهات", 42),
-    ("التطوير والبرمجة", 63), ("الاختبار والتوثيق", 84),
+    ("Requirements analysis", 14), ("Database design", 28), ("User interfaces", 42),
+    ("Development", 63), ("Testing and documentation", 84),
 ]
 
 # ------------------------------------------------------------------ قاعدة البيانات
@@ -104,7 +104,7 @@ def notify(user_id, text, url="#"):
 def grade_label(n):
     if n is None:
         return "-"
-    return "ممتاز" if n >= 90 else "جيد جداً" if n >= 80 else "جيد" if n >= 70 else "مقبول" if n >= 60 else "راسب"
+    return "Excellent" if n >= 90 else "Very good" if n >= 80 else "Good" if n >= 70 else "Pass" if n >= 60 else "Fail"
 
 
 def current_user():
@@ -153,7 +153,7 @@ def progress_of(pid):
 def can_chat(user, channel):
     """مين يقدر يدخل أي قناة."""
     kind, _, rest = channel.partition(":")
-    if kind == "team":  # نقاش الفريق خاص بالطلاب فقط
+    if kind == "team":  # Team discussion خاص بالطلاب فقط
         return user["role"] == "student" and q(
             "SELECT 1 FROM members WHERE project_id=? AND student_id=?", rest, user["id"], one=True) is not None
     if kind == "dm":  # محادثة مباشرة بين طالب ودكتور
@@ -226,7 +226,7 @@ def login():
         uid = request.form.get("identify", "").strip().upper()
         u = q("SELECT * FROM users WHERE id=?", uid, one=True)
         if not u:
-            return render_template("login.html", fail="الرقم غير مسجّل في النظام، راجع رقمك وحاول مرة أخرى.",
+            return render_template("login.html", fail="This ID is not registered. Check it and try again.",
                                    students=STUDENTS, doctors=DOCTORS)
         session["uid"] = u["id"]
         return redirect(url_for("home_redirect"))
@@ -281,10 +281,10 @@ def student_create_project():
     sup = request.form.get("supervisor_id", "")
     mates = request.form.getlist("members")
     if not title or not q("SELECT 1 FROM users WHERE id=? AND role='doctor'", sup, one=True):
-        flash("اكتب عنوان المشروع واختر مشرفاً.", "danger")
+        flash("Enter a project title and choose a supervisor.", "danger")
         return redirect(url_for("student_team"))
     if len(mates) > 4:
-        flash("الحد الأقصى لأعضاء الفريق 5 طلاب.", "danger")
+        flash("A team can have at most 5 students.", "danger")
         return redirect(url_for("student_team"))
     pid = ex("INSERT INTO projects(title,description,supervisor_id,created_at) VALUES(?,?,?,?)",
              title, desc, sup, now())
@@ -294,9 +294,9 @@ def student_create_project():
                     WHERE m.student_id=? AND p.status!='rejected' AND p.id!=?""", m, pid, one=True)
         if not busy and q("SELECT 1 FROM users WHERE id=? AND role='student'", m, one=True):
             ex("INSERT INTO members VALUES(?,?,0)", pid, m)
-            notify(m, f"أضافك {g.user['name']} إلى فريق «{title}»", url_for("student_dashboard"))
-    notify(sup, f"طلب إشراف جديد: «{title}»", url_for("doctor_requests"))
-    flash("أُرسل طلبك إلى المشرف، سيصلك إشعار عند الرد.", "success")
+            notify(m, f"You were added by {g.user['name']} to the team «{title}»", url_for("student_dashboard"))
+    notify(sup, f"New supervision request: «{title}»", url_for("doctor_requests"))
+    flash("Your request was sent. You will be notified of the reply.", "success")
     return redirect(url_for("student_dashboard"))
 
 
@@ -307,7 +307,7 @@ def student_submit(mid):
     if not q("SELECT 1 FROM members WHERE project_id=? AND student_id=?", ms["project_id"], g.user["id"], one=True):
         abort(403)
     if ms["status"] in ("submitted", "approved"):
-        flash("لا يمكن التسليم الآن.", "danger")
+        flash("You cannot submit right now.", "danger")
         return redirect(url_for("student_dashboard") + "#milestones")
     f = request.files.get("file")
     fname, label = ms["file_name"], ms["file_label"]
@@ -316,14 +316,14 @@ def student_submit(mid):
         fname = uuid.uuid4().hex + os.path.splitext(f.filename)[1][:10]
         f.save(os.path.join(UPLOADS, fname))
     elif not fname:
-        flash("ارفع ملف المرحلة أولاً.", "danger")
+        flash("Upload the milestone file first.", "danger")
         return redirect(url_for("student_dashboard") + "#milestones")
     ex("""UPDATE milestones SET status='submitted', file_name=?, file_label=?, note=?, round=round+1,
           submitted_at=? WHERE id=?""", fname, label, request.form.get("note", "").strip(), now(), mid)
     proj = q("SELECT * FROM projects WHERE id=?", ms["project_id"], one=True)
-    notify(proj["supervisor_id"], f"تسليم جديد: «{ms['title']}» في «{proj['title']}»",
+    notify(proj["supervisor_id"], f"New submission: «{ms['title']}» in «{proj['title']}»",
            url_for("doctor_project", pid=proj["id"]))
-    flash("تم التسليم، بانتظار مراجعة المشرف.", "success")
+    flash("Submitted, awaiting supervisor review.", "success")
     return redirect(url_for("student_dashboard") + "#milestones")
 
 
@@ -361,14 +361,14 @@ def doctor_decide(pid):
             ex("INSERT INTO milestones(project_id,idx,title,due) VALUES(?,?,?,?)",
                pid, i, title, (today + timedelta(days=days)).strftime("%Y-%m-%d"))
         for m in members:
-            notify(m["id"], f"وافق {g.user['name']} على الإشراف على «{p['title']}» 🎉", url_for("student_dashboard"))
-        flash("تم قبول المشروع وإنشاء خطة المراحل.", "success")
+            notify(m["id"], f"Supervision accepted: {g.user['name']} will supervise «{p['title']}» 🎉", url_for("student_dashboard"))
+        flash("Project accepted and milestone plan created.", "success")
     else:
         reason = request.form.get("reason", "").strip()
         ex("UPDATE projects SET status='rejected', reject_reason=? WHERE id=?", reason, pid)
         for m in members:
-            notify(m["id"], f"رُفض طلب «{p['title']}»" + (f": {reason}" if reason else ""), url_for("student_team"))
-        flash("تم رفض الطلب وإبلاغ الفريق.", "success")
+            notify(m["id"], f"Request rejected: «{p['title']}»" + (f": {reason}" if reason else ""), url_for("student_team"))
+        flash("Request rejected and the team notified.", "success")
     return redirect(url_for("doctor_requests"))
 
 
@@ -390,16 +390,16 @@ def doctor_review(mid):
     fb = request.form.get("feedback", "").strip()
     if request.form.get("decision") == "approve":
         ex("UPDATE milestones SET status='approved', feedback=? WHERE id=?", fb, mid)
-        msg = f"اعتُمدت مرحلة «{ms['title']}» ✓"
+        msg = f"Milestone approved: «{ms['title']}» ✓"
     else:
         if not fb:
-            flash("اكتب سبب طلب التعديل.", "danger")
+            flash("Explain the changes you are requesting.", "danger")
             return redirect(url_for("doctor_project", pid=p["id"]))
         ex("UPDATE milestones SET status='revise', feedback=? WHERE id=?", fb, mid)
-        msg = f"مطلوب تعديل في «{ms['title']}»: {fb}"
+        msg = f"Changes requested in «{ms['title']}»: {fb}"
     for m in team_of(p["id"]):
         notify(m["id"], msg, url_for("student_dashboard") + "#milestones")
-    flash("تم حفظ قرارك.", "success")
+    flash("Your decision was saved.", "success")
     return redirect(url_for("doctor_project", pid=p["id"]))
 
 
@@ -408,20 +408,20 @@ def doctor_review(mid):
 def doctor_grade(pid):
     p = q("SELECT * FROM projects WHERE id=? AND supervisor_id=?", pid, g.user["id"], one=True) or abort(404)
     if p["grade_locked"]:
-        flash("الدرجة معتمدة ومقفلة.", "danger")
+        flash("The grade is approved and locked.", "danger")
         return redirect(url_for("doctor_project", pid=pid))
     try:
         score = max(0, min(100, int(request.form.get("grade", ""))))
     except ValueError:
-        flash("أدخل درجة صحيحة من 0 إلى 100.", "danger")
+        flash("Enter a valid grade from 0 to 100.", "danger")
         return redirect(url_for("doctor_project", pid=pid))
     lock = 1 if request.form.get("lock") else 0
     ex("UPDATE projects SET grade=?, grade_note=?, grade_locked=? WHERE id=?",
        score, request.form.get("note", "").strip(), lock, pid)
     if lock:
         for m in team_of(pid):
-            notify(m["id"], f"اعتُمدت درجة مشروعك: {score}/100 ({grade_label(score)})", url_for("student_dashboard"))
-    flash("تم اعتماد الدرجة." if lock else "تم حفظ الدرجة.", "success")
+            notify(m["id"], f"Your project grade was approved: {score}/100 ({grade_label(score)})", url_for("student_dashboard"))
+    flash("Grade approved." if lock else "Grade saved.", "success")
     return redirect(url_for("doctor_project", pid=pid))
 
 
@@ -456,14 +456,14 @@ def discussion():
     if u["role"] == "student":
         p = student_project(u["id"])
         if p:
-            chans.append({"key": f"team:{p['id']}", "title": "نقاش الفريق", "sub": "خاص بالطلاب فقط، لا يراه المشرف",
+            chans.append({"key": f"team:{p['id']}", "title": "Team discussion", "sub": "Students only, hidden from the supervisor",
                           "icon": "ti-users-group", "private": True})
     for c in contacts:
         key = dm_channel(u["id"], c["id"])
         seen = q("SELECT last_id FROM reads WHERE user_id=? AND channel=?", u["id"], key, one=True)
         unread = q("SELECT COUNT(*) c FROM messages WHERE channel=? AND id>? AND sender_id!=?",
                    key, seen["last_id"] if seen else 0, u["id"], one=True)["c"]
-        chans.append({"key": key, "title": c["name"], "sub": "مشرف أكاديمي" if c["role"] == "doctor" else f"طالب · {c['id']}",
+        chans.append({"key": key, "title": c["name"], "sub": "Academic supervisor" if c["role"] == "doctor" else f"Student · {c['id']}",
                       "icon": "ti-user", "unread": unread})
     active = request.args.get("c") or (chans[0]["key"] if chans else None)
     if active and not can_chat(u, active):
@@ -485,12 +485,12 @@ def chat_api(channel):
             if channel.startswith("dm:"):
                 a, b = channel[3:].split(":")
                 other = b if g.user["id"] == a else a
-                notify(other, f"رسالة جديدة من {g.user['name']}", url_for("discussion", c=channel))
+                notify(other, f"New message from {g.user['name']}", url_for("discussion", c=channel))
             else:
                 pid = channel.split(":")[1]
                 for m in team_of(pid):
                     if m["id"] != g.user["id"]:
-                        notify(m["id"], f"رسالة جديدة في نقاش الفريق من {g.user['name']}", url_for("discussion", c=channel))
+                        notify(m["id"], f"New message in team discussion from {g.user['name']}", url_for("discussion", c=channel))
     after = int(request.args.get("after", 0))
     rows = q("""SELECT m.id, m.body, m.created_at, m.sender_id, u.name, u.role FROM messages m
                 JOIN users u ON u.id=m.sender_id WHERE m.channel=? AND m.id>? ORDER BY m.id""", channel, after)

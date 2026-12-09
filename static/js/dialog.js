@@ -22,9 +22,9 @@
 
     /* ===================== التأكيد ===================== */
     var TONES = {
-        danger: { icon: 'ti-trash', title: 'تأكيد الحذف', ok: 'حذف' },
-        warning: { icon: 'ti-alert-triangle', title: 'تأكيد', ok: 'متابعة' },
-        primary: { icon: 'ti-help-circle', title: 'تأكيد', ok: 'تأكيد' },
+        danger: { icon: 'ti-trash', title: 'Confirm deletion', ok: 'Delete' },
+        warning: { icon: 'ti-alert-triangle', title: 'Confirm', ok: 'Continue' },
+        primary: { icon: 'ti-help-circle', title: 'Confirm', ok: 'Confirm' },
     };
     var dlg = null;
 
@@ -76,7 +76,7 @@
         var ok = dlg.querySelector('.app-dialog-ok');
         ok.textContent = opts.ok || tr(d.ok);
         ok.className = 'btn app-dialog-ok ' + (tone === 'danger' ? 'btn-danger' : tone === 'warning' ? 'btn-warning' : 'btn-primary');
-        dlg.querySelector('.app-dialog-cancel').textContent = opts.cancel || tr('إلغاء');
+        dlg.querySelector('.app-dialog-cancel').textContent = opts.cancel || tr('Cancel');
 
         var back = document.activeElement;
         dlg.returnValue = '';
@@ -134,7 +134,7 @@
 
     /* ===================== التنبيهات ===================== */
     var ICONS = { success: 'ti-check', danger: 'ti-x', warning: 'ti-alert-triangle', info: 'ti-info-small', notify: 'ti-bell-ringing' };
-    var TITLES = { success: 'تمّ بنجاح', danger: 'تعذّر الإتمام', warning: 'راجع البيانات', info: 'للعلم', notify: 'إشعار جديد' };
+    var TITLES = { success: 'Done', danger: 'Could not complete', warning: 'Check your details', info: 'Note', notify: 'New notification' };
     var MAX = 4;
 
     function stack() {
@@ -143,7 +143,7 @@
             s = document.createElement('div');
             s.className = 'toast-stack';
             s.setAttribute('role', 'region');
-            s.setAttribute('aria-label', tr('تنبيهات'));
+            s.setAttribute('aria-label', tr('Alerts'));
             document.body.appendChild(s);
         }
         return s;
@@ -203,7 +203,7 @@
         var close = document.createElement('button');
         close.type = 'button';
         close.className = 'app-toast-close';
-        close.setAttribute('aria-label', tr('إغلاق'));
+        close.setAttribute('aria-label', tr('Close'));
         close.innerHTML = '<i class="ti ti-x" aria-hidden="true"></i>';
 
         var timer = document.createElement('span');

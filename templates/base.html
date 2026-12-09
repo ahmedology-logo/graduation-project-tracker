@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{% block title %}{% endblock %}، تخرُّج</title>
+<title>{% block title %}{% endblock %} · agilerrs</title>
 <link rel="icon" href="{{ url_for('static', filename='assets/img/takharruj-logo.svg') }}">
 <link href="{{ url_for('static', filename='assets/fonts/fonts.css') }}" rel="stylesheet">
-<link href="{{ url_for('static', filename='vendor/tabler/css/tabler.rtl.min.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='vendor/tabler/css/tabler.min.css') }}" rel="stylesheet">
 <link href="{{ url_for('static', filename='vendor/tabler-icons/tabler-icons.min.css') }}" rel="stylesheet">
 <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
 {% block head %}{% endblock %}
@@ -18,7 +18,7 @@
   <h1 class="navbar-brand sidebar-brand">
    <a href="{{ url_for('home_redirect') }}" class="brand-link text-decoration-none">
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><defs><linearGradient id="bm-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#bm-tile)"/><path class="bm-rail" d="M10.5 20h19" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" pathLength="1"/><circle class="bm-node bm-n1" cx="10.5" cy="20" r="3.4" fill="#fff"/><circle class="bm-node bm-n2" cx="20" cy="20" r="3.4" fill="#fff"/><circle class="bm-node bm-n3" cx="29.5" cy="20" r="3.4" fill="#1d4ed8" stroke="#fff" stroke-width="2"/></svg><span class="brand-shine"></span></span>
-    <span class="sidebar-brand-text"><b>تخرُّج<i class="brand-dot"></i></b><small>متابعة مشاريع التخرج</small></span>
+    <span class="sidebar-brand-text"><b>agilerrs<i class="brand-dot"></i></b><small>Graduation project tracking</small></span>
    </a>
   </h1>
   <button class="navbar-toggler d-lg-none ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu"><span class="navbar-toggler-icon"></span></button>
@@ -26,23 +26,23 @@
    <ul class="navbar-nav">
     {% set ep = request.endpoint %}
     {% if me.role == 'student' %}
-     <li class="nav-item {{ 'active' if ep in ('student_dashboard','student_team') }}"><a class="nav-link" href="{{ url_for('student_dashboard') }}"><span class="nav-link-icon"><i class="ti ti-home"></i></span><span class="nav-link-title">الصفحة الرئيسية</span></a></li>
+     <li class="nav-item {{ 'active' if ep in ('student_dashboard','student_team') }}"><a class="nav-link" href="{{ url_for('student_dashboard') }}"><span class="nav-link-icon"><i class="ti ti-home"></i></span><span class="nav-link-title">Home</span></a></li>
     {% else %}
-     <li class="nav-item {{ 'active' if ep in ('doctor_dashboard','doctor_project') }}"><a class="nav-link" href="{{ url_for('doctor_dashboard') }}"><span class="nav-link-icon"><i class="ti ti-home"></i></span><span class="nav-link-title">الصفحة الرئيسية</span></a></li>
-     <li class="nav-item {{ 'active' if ep == 'doctor_requests' }}"><a class="nav-link" href="{{ url_for('doctor_requests') }}"><span class="nav-link-icon"><i class="ti ti-inbox"></i></span><span class="nav-link-title">طلبات الإشراف</span>{% if pending_count %}<span class="badge bg-red ms-auto">{{ pending_count }}</span>{% endif %}</a></li>
+     <li class="nav-item {{ 'active' if ep in ('doctor_dashboard','doctor_project') }}"><a class="nav-link" href="{{ url_for('doctor_dashboard') }}"><span class="nav-link-icon"><i class="ti ti-home"></i></span><span class="nav-link-title">Home</span></a></li>
+     <li class="nav-item {{ 'active' if ep == 'doctor_requests' }}"><a class="nav-link" href="{{ url_for('doctor_requests') }}"><span class="nav-link-icon"><i class="ti ti-inbox"></i></span><span class="nav-link-title">Supervision requests</span>{% if pending_count %}<span class="badge bg-red ms-auto">{{ pending_count }}</span>{% endif %}</a></li>
     {% endif %}
-    <li class="nav-item {{ 'active' if ep == 'discussion' }}"><a class="nav-link" href="{{ url_for('discussion') }}"><span class="nav-link-icon"><i class="ti ti-messages"></i></span><span class="nav-link-title">النقاش</span></a></li>
-    <li class="nav-item {{ 'active' if ep == 'notifications' }}"><a class="nav-link" href="{{ url_for('notifications') }}"><span class="nav-link-icon"><i class="ti ti-bell"></i></span><span class="nav-link-title">الإشعارات</span>{% if unread %}<span class="badge bg-red ms-auto">{{ unread }}</span>{% endif %}</a></li>
+    <li class="nav-item {{ 'active' if ep == 'discussion' }}"><a class="nav-link" href="{{ url_for('discussion') }}"><span class="nav-link-icon"><i class="ti ti-messages"></i></span><span class="nav-link-title">Discussion</span></a></li>
+    <li class="nav-item {{ 'active' if ep == 'notifications' }}"><a class="nav-link" href="{{ url_for('notifications') }}"><span class="nav-link-icon"><i class="ti ti-bell"></i></span><span class="nav-link-title">Notifications</span>{% if unread %}<span class="badge bg-red ms-auto">{{ unread }}</span>{% endif %}</a></li>
    </ul>
    <div class="mt-auto w-100">
     {% if me.role == 'student' and side_project and side_progress is not none %}
     <a href="{{ url_for('student_dashboard') }}" class="sidebar-project">
      <div class="d-flex align-items-center gap-2 mb-2"><i class="ti ti-briefcase"></i><span class="text-truncate fw-bold">{{ side_project.title }}</span></div>
      <div class="sidebar-project-track"><div class="sidebar-project-fill" style="width: {{ side_progress }}%"></div></div>
-     <div class="d-flex justify-content-between mt-1 sidebar-project-meta"><span>الإنجاز</span><span>{{ side_progress }}%</span></div>
+     <div class="d-flex justify-content-between mt-1 sidebar-project-meta"><span>Progress</span><span>{{ side_progress }}%</span></div>
     </a>
     {% endif %}
-    <div class="sidebar-foot d-lg-none"><a href="{{ url_for('logout') }}" class="sidebar-logout"><i class="ti ti-logout"></i><span>تسجيل خروج</span></a></div>
+    <div class="sidebar-foot d-lg-none"><a href="{{ url_for('logout') }}" class="sidebar-logout"><i class="ti ti-logout"></i><span>Sign out</span></a></div>
    </div>
   </div>
  </div>
@@ -55,16 +55,16 @@
    <span class="topbar-sep"></span>
    <div class="nav-item dropdown">
     <button type="button" class="user-trigger" data-bs-toggle="dropdown">
-     <span class="user-trigger-avatar"><span class="avatar avatar-sm avatar-gradient">{{ me.name.replace('د. ','')[0] }}</span><span class="user-online"></span></span>
-     <span class="user-trigger-text"><b>{{ me.name }}</b><small>{{ 'طالب' if me.role=='student' else 'مشرف أكاديمي' }} · {{ me.id }}</small></span>
+     <span class="user-trigger-avatar"><span class="avatar avatar-sm avatar-gradient">{{ me.name.replace('Dr. ','')[0] }}</span><span class="user-online"></span></span>
+     <span class="user-trigger-text"><b>{{ me.name }}</b><small>{{ 'Student' if me.role=='student' else 'Academic supervisor' }} · {{ me.id }}</small></span>
      <i class="ti ti-chevron-down"></i>
     </button>
     <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow user-menu">
-     <div class="user-menu-head"><span class="user-trigger-avatar is-lg"><span class="avatar avatar-gradient">{{ me.name.replace('د. ','')[0] }}</span></span>
+     <div class="user-menu-head"><span class="user-trigger-avatar is-lg"><span class="avatar avatar-gradient">{{ me.name.replace('Dr. ','')[0] }}</span></span>
       <div class="min-w-0"><div class="fw-bold text-truncate">{{ me.name }}</div><div class="small text-secondary text-truncate">{{ me.email }}</div></div></div>
      <div class="user-menu-list">
-      <a href="/" class="dropdown-item"><span class="user-menu-icon"><i class="ti ti-world"></i></span><span>الموقع العام</span></a>
-      <a href="{{ url_for('logout') }}" class="dropdown-item"><span class="user-menu-icon"><i class="ti ti-logout"></i></span><span>تسجيل خروج</span></a>
+      <a href="/" class="dropdown-item"><span class="user-menu-icon"><i class="ti ti-world"></i></span><span>Public website</span></a>
+      <a href="{{ url_for('logout') }}" class="dropdown-item"><span class="user-menu-icon"><i class="ti ti-logout"></i></span><span>Sign out</span></a>
      </div>
     </div>
    </div>

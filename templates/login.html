@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تسجيل الدخول | تخرُّج</title>
+<title>Sign in | agilerrs</title>
 <link rel="icon" href="{{ url_for('static', filename='assets/img/takharruj-logo.svg') }}">
 <link href="{{ url_for('static', filename='assets/fonts/fonts.css') }}" rel="stylesheet">
-<link href="{{ url_for('static', filename='vendor/tabler/css/tabler.rtl.min.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='vendor/tabler/css/tabler.min.css') }}" rel="stylesheet">
 <link href="{{ url_for('static', filename='vendor/tabler-icons/tabler-icons.min.css') }}" rel="stylesheet">
 <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
 </head>
@@ -20,21 +20,21 @@
  <div class="login-card {{ 'has-error' if fail }}">
   <div class="auth-brand">
    <span class="auth-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M6 16h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="16" r="3.2" fill="currentColor"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><circle cx="26" cy="16" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
-   <span class="auth-brand-name">تخرُّج</span>
+   <span class="auth-brand-name">agilerrs</span>
   </div>
-  <h2>تسجيل الدخول</h2>
-  <p class="login-lead">ادخل برقمك (ID)، وسيوجّهك النظام إلى لوحتك حسب دورك: طالب أو مشرف.</p>
+  <h2>Sign in</h2>
+  <p class="login-lead">Enter your ID and you will be taken to your student or supervisor dashboard.</p>
   {% if fail %}<div class="alert" role="alert">{{ fail }}</div>{% endif %}
   <form method="POST" novalidate>
    <div class="mb-4 auth-field">
-    <label class="form-label" for="identify">رقم الدخول (ID)</label>
-    <input id="identify" type="text" class="form-control" name="identify" placeholder="مثال: S1001" required autofocus autocomplete="username" dir="ltr">
+    <label class="form-label" for="identify">Login ID</label>
+    <input id="identify" type="text" class="form-control" name="identify" placeholder="Example: S1001" required autofocus autocomplete="username" dir="ltr">
    </div>
-   <div class="auth-actions"><button type="submit" class="btn btn-login">دخول</button></div>
+   <div class="auth-actions"><button type="submit" class="btn btn-login">Sign in</button></div>
   </form>
 
   <div class="demo-try">
-   <p class="demo-try-title"><i class="ti ti-sparkles"></i> الحسابات المتاحة، اضغط للدخول</p>
+   <p class="demo-try-title"><i class="ti ti-sparkles"></i> Available accounts, click to sign in</p>
    <div class="demo-try-roles">
     {% for id, name, _ in students %}
      <form method="POST"><input type="hidden" name="identify" value="{{ id }}"><button type="submit" class="demo-role is-student"><span class="demo-role-icon"><i class="ti ti-school"></i></span><span class="demo-role-text"><b>{{ name }}</b><small dir="ltr">{{ id }}</small></span></button></form>
@@ -44,8 +44,8 @@
     {% endfor %}
    </div>
   </div>
-  <div class="text-center mt-3"><a href="/" class="auth-back"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg><span>العودة إلى الموقع</span></a></div>
+  <div class="text-center mt-3"><a href="/" class="auth-back"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg><span>Back to website</span></a></div>
  </div>
- <p class="auth-foot">© 2026 <span>تخرُّج، جميع الحقوق محفوظة</span></p>
+ <p class="auth-foot">© 2026 <span>agilerrs, all rights reserved</span></p>
 </main>
 </body></html>
